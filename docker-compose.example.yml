@@ -1,6 +1,13 @@
 services:
   unrealircd:
     image: ghcr.io/hackedserver/docker-unrealircd:latest
+    # To build with third-party modules, replace the image line above with:
+    # image: unrealircd:filehost
+    # build:
+    #   context: .
+    #   args:
+    #     UNREALIRCD_URL: ${UNREALIRCD_URL:?Set the UnrealIRCd source tarball URL}
+    #     UNREALIRCD_MODULES: "third/filehost"
     ports:
       - "6667:6667"  # IRC (plaintext)
       - "6697:6697"  # IRC (TLS)
